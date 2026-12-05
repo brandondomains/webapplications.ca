@@ -1,8 +1,12 @@
 title: WebApplications.ca
-description: Modern app development, explained.
-url: ""
+description: Modern web application architecture, explained.
+url: "https://webapplications.ca"
 baseurl: ""
 markdown: kramdown
+
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
 
 permalink: pretty
 
@@ -11,7 +15,6 @@ plugins:
   - jekyll-sitemap
   - jekyll-feed
 
-# Collections for future expansion
 collections:
   guides:
     output: true
@@ -28,3 +31,21 @@ defaults:
       path: ""
     values:
       layout: default
+  - scope:
+      path: ""
+      type: guides
+    values:
+      layout: article
+      collection_label: Guide
+  - scope:
+      path: ""
+      type: roles
+    values:
+      layout: article
+      collection_label: Role Hub
+  - scope:
+      path: ""
+      type: patterns
+    values:
+      layout: article
+      collection_label: Pattern

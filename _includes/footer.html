@@ -1,14 +1,15 @@
-<footer>
+<footer class="siteFooter">
   <div class="container">
     <div class="footerGrid">
       <div class="foot">
         <div class="footTitle">
-          <div class="logo" style="width:30px;height:30px;border-radius:12px" aria-hidden="true"></div>
+          <img class="logoImg" src="{{ '/assets/images/logo.svg' | relative_url }}" alt="" width="30" height="30" aria-hidden="true">
           <strong>{{ site.title }}</strong>
         </div>
-        <p>A calm reference for modern web application development: concepts, role hubs, and patterns.</p>
-        <div class="foot">
-          <a href="{{ '/' | relative_url }}">Start</a>
+        <p>A calm, architectural reference for modern web application engineering: role hubs, systems guides, and production patterns.</p>
+        <div class="footLinks">
+          <a href="{{ '/' | relative_url }}">Home</a>
+          <a href="{{ '/#paths' | relative_url }}">Paths</a>
           <a href="{{ '/#roles' | relative_url }}">Role hubs</a>
           <a href="{{ '/#guides' | relative_url }}">Guides</a>
           <a href="{{ '/#patterns' | relative_url }}">Patterns</a>
@@ -16,25 +17,31 @@
       </div>
 
       <div class="foot">
-        <div class="footTitle"><strong>Domains</strong></div>
-        <p>Designed to map cleanly to role domains as forwards or microsites.</p>
-        <div class="foot">
-          <a href="{{ '/#roles' | relative_url }}">frontenddeveloper.ca</a>
-          <a href="{{ '/#roles' | relative_url }}">uideveloper.ca</a>
-          <a href="{{ '/#roles' | relative_url }}">apideveloper.ca</a>
+        <div class="footTitle"><strong>Role Hubs</strong></div>
+        <p>Dedicated discipline hubs ready to map directly to role domains.</p>
+        <div class="footLinks">
+          <a href="{{ '/roles/frontend-developer/' | relative_url }}">frontenddeveloper.ca</a>
+          <a href="{{ '/roles/ui-developer/' | relative_url }}">uideveloper.ca</a>
+          <a href="{{ '/roles/api-developer/' | relative_url }}">apideveloper.ca</a>
         </div>
       </div>
 
       <div class="foot">
-        <div class="footTitle"><strong>Notes</strong></div>
-        <p>This is a theme starter. Replace placeholders with your real content and links.</p>
-        <div class="foot">
-          <a href="{{ '/#about' | relative_url }}">Structure</a>
-          <a href="{{ '/#searchArea' | relative_url }}">Search</a>
+        <div class="footTitle"><strong>Core References</strong></div>
+        <p>Direct links to architectural guides and engineering patterns.</p>
+        <div class="footLinks">
+          <a href="{{ '/guides/auth-models/' | relative_url }}">Auth models</a>
+          <a href="{{ '/guides/caching-architecture/' | relative_url }}">Caching</a>
+          <a href="{{ '/guides/design-systems-governance/' | relative_url }}">Design systems</a>
+          <a href="{{ '/patterns/idempotency-keys/' | relative_url }}">Idempotency keys</a>
         </div>
       </div>
     </div>
 
-    <div class="copyright">© <span id="year"></span> {{ site.title }} • Built with Jekyll</div>
+    <div class="copyright">
+      <span>© <span id="year"></span> {{ site.title }}</span>
+      <span>•</span>
+      <span>Hubs → Guides → Patterns</span>
+    </div>
   </div>
 </footer>

@@ -1,0 +1,91 @@
+---
+layout: default
+---
+
+<div class="articleWrap">
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="{{ '/' | relative_url }}">Home</a>
+      <span>/</span>
+      {% if page.collection == "roles" %}
+        <a href="{{ '/#roles' | relative_url }}">Role Hubs</a>
+      {% elsif page.collection == "guides" %}
+        <a href="{{ '/#guides' | relative_url }}">Guides</a>
+      {% elsif page.collection == "patterns" %}
+        <a href="{{ '/#patterns' | relative_url }}">Patterns</a>
+      {% else %}
+        <span>Reference</span>
+      {% endif %}
+      <span>/</span>
+      <span class="crumbCurrent">{{ page.title }}</span>
+    </nav>
+
+    <div class="articleGrid">
+      <article class="card articleMain">
+        <header class="articleHeader">
+          <div class="articleMetaTop">
+            <span class="badge">
+              <span class="dot"></span>
+              {{ page.category | default: page.collection_label | default: "Reference" }}
+            </span>
+            {% if page.domain %}
+              <span class="tag mono">{{ page.domain }}</span>
+            {% endif %}
+            {% if page.read_time %}
+              <span class="pill">{{ page.read_time }}</span>
+            {% endif %}
+          </div>
+
+          <h1>{{ page.title }}</h1>
+
+          {% if page.summary %}
+            <p class="articleLead">{{ page.summary }}</p>
+          {% endif %}
+
+          {% if page.tags %}
+            <div class="articleTags">
+              {% for t in page.tags %}
+                <span class="chip">{{ t }}</span>
+              {% endfor %}
+            </div>
+          {% endif %}
+        </header>
+
+        <div class="prose" id="articleContent">
+          {{ content }}
+        </div>
+      </article>
+
+      <aside class="articleSidebar">
+        <div class="card sideBox stickyBox">
+          <div class="sideTitle">
+            <strong>On this page</strong>
+            <span class="pill">Outline</span>
+          </div>
+          <nav class="tocNav" id="tocNav" aria-label="Table of contents">
+            <span class="tocEmpty">Sections will appear here.</span>
+          </nav>
+
+          <hr class="divider">
+
+          <div class="sideTitle">
+            <strong>Related references</strong>
+          </div>
+          <div class="relatedList">
+            {% assign all_docs = site.roles | concat: site.guides | concat: site.patterns %}
+            {% assign shown = 0 %}
+            {% for doc in all_docs %}
+              {% if doc.url != page.url and shown < 4 %}
+                <a class="relatedLink" href="{{ doc.url | relative_url }}">
+                  <span class="relatedType">{{ doc.collection_label | default: "Reference" }}</span>
+                  <span class="relatedName">{{ doc.title }}</span>
+                </a>
+                {% assign shown = shown | plus: 1 %}
+              {% endif %}
+            {% endfor %}
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</div>
